@@ -6,6 +6,7 @@
 
 CREATE DIRECTORY dmpdir AS '/rdsdbdata/datapump'
 
+CREATE DIRECTORY dmpdir AS '/u01/dmpdir'
 
 DPUMP_DIR1
 /rdsdbdata/userdirs/01
@@ -14,15 +15,27 @@ DPUMP_DIR1
 ```
 DECLARE
 filehandle utl_file.file_type;begin
-filehandle:= utl_file.fopen('DPUMP_DIR1','test.txt','w');
+filehandle:= utl_file.fopen('dmpdir','test.txt','w');
 utl_file.put_line(filehandle,'test 1 write one.');
 utl_file.put_line(filehandle,'你好!');
 utl_file.fclose(filehandle);
 end;
 ```
-————————————————
-版权声明：本文为CSDN博主「iqlife」的原创文章，遵循 CC 4.0 BY-SA 版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/java3344520/article/details/5260239
+
+### 目录权限错误
+- 注意要有该目录，要有权限，不能有重复的文件，比如已经执行过一次了，下一次会出现错误。
+- 注意大小写，ORACLE数据库尽量都用大写吧，免得麻烦。
+```
+ERROR at line 1:
+ORA-39001: invalid argument value
+ORA-06512: at "SYS.DBMS_SYS_ERROR", line 79
+ORA-06512: at "SYS.DBMS_DATAPUMP", line 4932
+ORA-06512: at "SYS.DBMS_DATAPUMP", line 5183
+ORA-06512: at line 5
+
+```
+
+
 
 
 
@@ -33,12 +46,50 @@ DECLARE
 hdnl NUMBER;
 BEGIN
 hdnl:=DBMS_DATAPUMP.OPEN(operation=>'EXPORT',job_mode=>'SCHEMA');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'dpump_dir1');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'exp.log', directory =>'dpump_dir1');
+DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'DMPDIR');
+DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'exp.log', directory =>'DMPDIR');
 DBMS_DATAPUMP.METADATA_FILTER(hdnl,'SCHEMA_EXPR','IN(''SCHEMA_1'')');
 DBMS_DATAPUMP.START_JOB(hdnl);
 END;
 / 
 
+
+DECLARE
+hdnl NUMBER;
+BEGIN
+hdnl:=DBMS_DATAPUMP.OPEN(operation=>'EXPORT',job_mode=>'SCHEMA');
+DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'DMPDIR');
+END;
+
+
+
+
+
+declare
+  handle  number;
+begin
+  handle := dbms_datapump.open('EXPORT','SCHEMA');
+  dbms_datapump.add_file(handle,'test1%U.dmp','DMPDIR');
+  
+end;
+
+
+DECLARE
+hdnl NUMBER;
+BEGIN
+hdnl:=DBMS_DATAPUMP.OPEN(operation=>'EXPORT',job_mode=>'SCHEMA');
+DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'dmpdir');
+DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'exp.log', directory =>'dmpdir');
+DBMS_DATAPUMP.METADATA_FILTER(hdnl,'SCHEMA_EXPR','IN(''FELIX'')');
+DBMS_DATAPUMP.START_JOB(hdnl);
+END;
+
+
+
+
 expdp felix/felix@13.228.121.188/ORACLE1 tables=S_AUDIT_ITEM_0 directory=dump_dir parallel=4 dumpfile=expdp_1.dmp,expdp_2.dmp,expdp_3.dmp,expdp_4.dmp logfile=expdp.log
 ```
+
+
+expdp system/HaierHaier__123@152.67.7.169:1521/DB1205_bom1gj.subnet.vcn.oraclevcn.com directory=dmpdir dumpfile=d.dmp logfile=1.log  schemas=felix
+
