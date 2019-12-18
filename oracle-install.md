@@ -84,3 +84,6 @@ INFO: Shutdown Oracle Database 12c Release 1 Installer
 INFO: Unloading Setup Driver
 ```
 - Because DECLINE_SECURITY_UPDATES=false has been set before, so here he quit, failed to complete the installation
+
+### Reference Link
+- [oracle12c installation silent](https://www.jianshu.com/p/309bb3504285)
