@@ -73,3 +73,14 @@ AUTOUPDATES_MYORACLESUPPORT_USERNAME=
 AUTOUPDATES_MYORACLESUPPORT_PASSWORD=
 
 ```
+==
+
+```
+INFO: Adding ExitStatus VAR_VALIDATION_FAILURE to the exit status set
+WARNING: A log of this session is currently saved as: /tmp/OraInstall2013-11-15_02-29-20PM/installActions2013-11-15_02-29-20PM.log. Oracle recommends that if you want to keep this log, you should move it from the temporary location.
+INFO: Finding the most appropriate exit status for the current application
+INFO: Exit Status is -2
+INFO: Shutdown Oracle Database 12c Release 1 Installer
+INFO: Unloading Setup Driver
+```
+- Because DECLINE_SECURITY_UPDATES=false has been set before, so here he quit, failed to complete the installation
