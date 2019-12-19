@@ -21,6 +21,8 @@ utl_file.put_line(filehandle,'你好!');
 utl_file.fclose(filehandle);
 end;
 ```
+### 查询当前运行的job
+- select job_name, owner_name from dba_datapump_jobs;
 
 ### 列出 DATA_PUMP_DIR 中的文件。
 - select * from table(RDSADMIN.RDS_FILE_UTIL.LISTDIR('DATA_PUMP_DIR')) order by mtime;
@@ -75,6 +77,21 @@ END;
 	   DBMS_DATAPUMP.start_job (l_dp_handle);
 	   DBMS_DATAPUMP.detach (l_dp_handle);
 	END;
+```
+
+### 导出SIEBEL.S_AUDIT_ITEM
+```
+DECLARE
+hdnl NUMBER;
+BEGIN
+hdnl := DBMS_DATAPUMP.OPEN( operation => 'EXPORT', job_mode => 'TABLE', job_name=>'felixExpdp-3');
+DBMS_DATAPUMP.ADD_FILE( handle => hdnl, filename => 'S_AUDIT_ITEM-3.dmp', directory => 'DATA_PUMP_DIR', filetype => dbms_datapump.ku$_file_type_dump_file);
+DBMS_DATAPUMP.ADD_FILE( handle => hdnl, filename => 'S_AUDIT_ITEM-3.log', directory => 'DATA_PUMP_DIR', filetype => dbms_datapump.ku$_file_type_log_file);
+DBMS_DATAPUMP.SET_PARALLEL(hdnl,4);
+DBMS_DATAPUMP.METADATA_FILTER(hdnl,'SCHEMA_EXPR','IN(''SIEBEL'')');
+DBMS_DATAPUMP.METADATA_FILTER(hdnl,'NAME_EXPR','IN(''S_AUDIT_ITEM'')');
+DBMS_DATAPUMP.START_JOB(hdnl);
+END;
 ```
 
 
