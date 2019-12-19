@@ -22,6 +22,11 @@ utl_file.fclose(filehandle);
 end;
 ```
 
+### 列出 DATA_PUMP_DIR 中的文件。
+- select * from table(RDSADMIN.RDS_FILE_UTIL.LISTDIR('DATA_PUMP_DIR')) order by mtime;
+
+
+
 ### 目录权限错误
 - 注意要有该目录，要有权限，不能有重复的文件，比如已经执行过一次了，下一次会出现错误。
 - 注意大小写，ORACLE数据库尽量都用大写吧，免得麻烦。
@@ -95,4 +100,9 @@ expdp felix/felix@13.228.121.188/ORACLE1 tables=S_AUDIT_ITEM_0 directory=dump_di
 
 
 expdp system/HaierHaier__123@152.67.7.169:1521/DB1205_bom1gj.subnet.vcn.oraclevcn.com directory=dmpdir dumpfile=d.dmp logfile=1.log  schemas=felix
+
+
+### Reference Link
+- https://docs.aws.amazon.com/zh_cn/AmazonRDS/latest/UserGuide/Oracle.Procedural.Importing.html#Oracle.Procedural.Importing.DataPump.Step7
+
 
