@@ -8,3 +8,23 @@
 >select value from v$parameter where name = 'processes'
 ### 查看当前并发连接数 
 >Select count(*) from v$session where status='ACTIVE'　
+
+### 获得需要kill session的信息(使用V$SESSION 和 GV$SESSION视图)
+```
+SET LINESIZE 180
+COLUMN spid FORMAT A10
+COLUMN username FORMAT A10
+COLUMN program FORMAT A40;
+
+
+SELECT s.inst_id,
+s.sid,
+s.serial#,
+p.spid,
+s.username,
+s.program,
+s.paddr,
+s.STATUS FROM gv$session s
+JOIN gv$process p ON p.addr = s.paddr AND p.inst_id = s.inst_id
+WHERE s.type != 'BACKGROUND';
+```
