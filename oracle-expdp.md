@@ -93,6 +93,9 @@ DBMS_DATAPUMP.METADATA_FILTER(hdnl,'NAME_EXPR','IN(''S_AUDIT_ITEM'')');
 DBMS_DATAPUMP.START_JOB(hdnl);
 END;
 ```
+### 查看到expdp导出日志。
+- SELECT text FROM table(rdsadmin.rds_file_util.read_text_file('BDUMP','dbtask-1576751562884-132.log'));  
+
 
 ### 将转储文件上传到 Amazon S3 存储桶。
 ```
