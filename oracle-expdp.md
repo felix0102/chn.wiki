@@ -24,7 +24,58 @@ end;
 
 ### 列出 DATA_PUMP_DIR 中的文件。
 - select * from table(RDSADMIN.RDS_FILE_UTIL.LISTDIR('DATA_PUMP_DIR')) order by mtime;
+### 导出Schema 
+```
+DECLARE
+hdnl NUMBER;
+BEGIN
+hdnl := DBMS_DATAPUMP.OPEN( operation => 'EXPORT', job_mode => 'SCHEMA', job_name=>null);
+DBMS_DATAPUMP.ADD_FILE( handle => hdnl, filename => 'sample.dmp', directory => 'DATA_PUMP_DIR', filetype => dbms_datapump.ku$_file_type_dump_file);
+DBMS_DATAPUMP.ADD_FILE( handle => hdnl, filename => 'exp.log', directory => 'DATA_PUMP_DIR', filetype => dbms_datapump.ku$_file_type_log_file);
+DBMS_DATAPUMP.METADATA_FILTER(hdnl,'SCHEMA_EXPR','IN (''SCHEMA_1'')');
+DBMS_DATAPUMP.START_JOB(hdnl);
+END;
+/    
+```
+### 导出特定的表
+```
+导出特定表table(表模式)
 
+	DECLARE
+	   l_dp_handle        NUMBER;
+	   l_last_job_state   VARCHAR2 (30) := 'UNDEFINED';
+	   l_job_state        VARCHAR2 (30) := 'UNDEFINED';
+	   l_sts              KU$STATUS;
+	BEGIN
+	   l_dp_handle :=
+	      DBMS_DATAPUMP.open (operation     => 'EXPORT'
+	                        , job_mode      => 'TABLE'
+	                        , remote_link   => NULL
+	                        , job_name      => 'JOB_EXP2'
+	                        , version       => 'LATEST');
+	   DBMS_DATAPUMP.
+	    add_file (handle      => l_dp_handle
+	            , filename    => 'emp_tbl.dmp'
+	            , directory   => 'DB_DUMP_DIR'
+	            , filetype    => DBMS_DATAPUMP.KU$FILE_TYPE_DUMP_FILE);
+	   DBMS_DATAPUMP.
+	    add_file (handle      => l_dp_handle
+	            , filename    => 'emp_tbl.log'
+	            , directory   => 'DB_DUMP_DIR'
+	            , filetype    => DBMS_DATAPUMP.KU$FILE_TYPE_LOG_FILE);
+	   -->如果非当前帐户，使用下面的过滤条件，即特定schema下的特定表，如为当前帐户，此过滤条件可省略
+	   DBMS_DATAPUMP.
+	    metadata_filter (handle   => l_dp_handle
+	                   , name     => 'SCHEMA_EXPR'
+	                   , VALUE    => 'IN(''SCOTT'')');
+	   DBMS_DATAPUMP.
+	    metadata_filter (handle   => l_dp_handle
+	                   , name     => 'NAME_EXPR'
+	                   , VALUE    => 'IN(''EMP'')');
+	   DBMS_DATAPUMP.start_job (l_dp_handle);
+	   DBMS_DATAPUMP.detach (l_dp_handle);
+	END;
+```
 
 
 ### 目录权限错误
@@ -39,67 +90,16 @@ ORA-06512: at "SYS.DBMS_DATAPUMP", line 5183
 ORA-06512: at line 5
 
 ```
-
-select name,phyrds,phywrts,readtim,writetim
-      from v$filestat a,v$datafile b
-     where a.file#=b.file#
-     order by readtim desc;
-
-
-
-exec rdsadmin.rdsadmin_util.create_directory('dpump_dir1');
-
-
-DECLARE
-hdnl NUMBER;
-BEGIN
-hdnl:=DBMS_DATAPUMP.OPEN(operation=>'EXPORT',job_mode=>'SCHEMA');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'DMPDIR');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'exp.log', directory =>'DMPDIR');
-DBMS_DATAPUMP.METADATA_FILTER(hdnl,'SCHEMA_EXPR','IN(''SCHEMA_1'')');
-DBMS_DATAPUMP.START_JOB(hdnl);
-END;
-/ 
-
-
-DECLARE
-hdnl NUMBER;
-BEGIN
-hdnl:=DBMS_DATAPUMP.OPEN(operation=>'EXPORT',job_mode=>'SCHEMA');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'DMPDIR');
-END;
-
-
-
-
-
-declare
-  handle  number;
-begin
-  handle := dbms_datapump.open('EXPORT','SCHEMA');
-  dbms_datapump.add_file(handle,'test1%U.dmp','DMPDIR');
-  
-end;
-
-
-DECLARE
-hdnl NUMBER;
-BEGIN
-hdnl:=DBMS_DATAPUMP.OPEN(operation=>'EXPORT',job_mode=>'SCHEMA');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'sample.dmp', directory=>'dmpdir');
-DBMS_DATAPUMP.ADD_FILE(handle=>hdnl,filename=>'exp.log', directory =>'dmpdir');
-DBMS_DATAPUMP.METADATA_FILTER(hdnl,'SCHEMA_EXPR','IN(''FELIX'')');
-DBMS_DATAPUMP.START_JOB(hdnl);
-END;
-
-
-
-
-expdp felix/felix@13.228.121.188/ORACLE1 tables=S_AUDIT_ITEM_0 directory=dump_dir parallel=4 dumpfile=expdp_1.dmp,expdp_2.dmp,expdp_3.dmp,expdp_4.dmp logfile=expdp.log
-expdp system/HaierHaier__123@152.67.7.169:1521/DB1205_bom1gj.subnet.vcn.oraclevcn.com directory=dmpdir dumpfile=d.dmp logfile=1.log  schemas=felix
+### 注意事项
+- 1、使用schema模式导出时，如果导出的schema为当前schema,则不需要指定schema过滤条件，否则需要对schema进行过滤
+- 2、使用table表模式导出时，如果导出的表为当前schema,则不需要指定schema过滤条件，否则需要对schema进行过滤
+- 3、对于过滤表上的特定记录可以使用多种SQL表达式，如 LIKE, NOT LIKE,IN, NOT IN, = , != 符号等
+- 4、需要注意单引号的使用，尤其是在字符型的数据类型时，两个单引号代表一个引号
+- 5、如果在导出时存在同样的dump文件和日志文件时PL/SQL块将执行失败，删除或通过写PL/SQL来判断文件是否存在，如存在是否覆盖等
+- 6、如果指定了job_name，则当前job失败之后，再次执行时会碰到job已经存在的提示，建议让系统自动生成job_name简化管理
 
 
 ### Reference Link
 - https://docs.aws.amazon.com/zh_cn/AmazonRDS/latest/UserGuide/Oracle.Procedural.Importing.html#Oracle.Procedural.Importing.DataPump.Step7
-
+- https://cloud.tencent.com/developer/article/1184387
 
