@@ -106,6 +106,9 @@ SELECT rdsadmin.rdsadmin_s3_tasks.upload_to_s3(
    AS TASK_ID FROM DUAL;            
 
 ```
+### AWS s3 get objecy
+ - aws2 s3api get-object --bucket archivestore1-sa-gsis-aws  --key S_AUDIT_READ.log a.log
+
 
 ### 目录权限错误
 - 注意要有该目录，要有权限，不能有重复的文件，比如已经执行过一次了，下一次会出现错误。
