@@ -134,4 +134,4 @@ ORA-06512: at line 5
 ### Reference Link
 - https://docs.aws.amazon.com/zh_cn/AmazonRDS/latest/UserGuide/Oracle.Procedural.Importing.html#Oracle.Procedural.Importing.DataPump.Step7
 - https://cloud.tencent.com/developer/article/1184387
-
+- https://www.oracle-scripts.net/cleanup-orphaned-datapump-jobs/
