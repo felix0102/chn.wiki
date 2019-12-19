@@ -94,6 +94,14 @@ DBMS_DATAPUMP.START_JOB(hdnl);
 END;
 ```
 
+### 将转储文件上传到 Amazon S3 存储桶。
+```
+SELECT rdsadmin.rdsadmin_s3_tasks.upload_to_s3(
+      p_bucket_name    =>  'archivestore1-sa-gsis-aws',       
+      p_directory_name =>  'DATA_PUMP_DIR') 
+   AS TASK_ID FROM DUAL;            
+
+```
 
 ### 目录权限错误
 - 注意要有该目录，要有权限，不能有重复的文件，比如已经执行过一次了，下一次会出现错误。
