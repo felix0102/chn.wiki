@@ -22,7 +22,7 @@ utl_file.fclose(filehandle);
 end;
 ```
 ### 查询当前运行的job
-- select job_name, owner_name from dba_datapump_jobs;
+- select job_name, owner_name,state from dba_datapump_jobs;
 
 ### 列出 DATA_PUMP_DIR 中的文件。
 - select * from table(RDSADMIN.RDS_FILE_UTIL.LISTDIR('DATA_PUMP_DIR')) order by mtime;
