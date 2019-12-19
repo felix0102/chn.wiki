@@ -96,9 +96,6 @@ END;
 
 
 expdp felix/felix@13.228.121.188/ORACLE1 tables=S_AUDIT_ITEM_0 directory=dump_dir parallel=4 dumpfile=expdp_1.dmp,expdp_2.dmp,expdp_3.dmp,expdp_4.dmp logfile=expdp.log
-```
-
-
 expdp system/HaierHaier__123@152.67.7.169:1521/DB1205_bom1gj.subnet.vcn.oraclevcn.com directory=dmpdir dumpfile=d.dmp logfile=1.log  schemas=felix
 
 
