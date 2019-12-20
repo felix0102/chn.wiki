@@ -1,16 +1,16 @@
 ### install aws2 client
 
 ### Commands for Linux
-
+```
 curl "https://d1vvhvl2y92vvt.cloudfront.net/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 unzip awscliv2.zip
 sudo ./aws/install
-
+```
 ### Commands for macOS
-
+```
 curl "https://d1vvhvl2y92vvt.cloudfront.net/awscli-exe-macos.zip" -o "awscliv2.zip"
 unzip awscliv2.zip
 sudo ./aws/install
-
+```
 ### Reference Link
 - https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-linux-mac.html
