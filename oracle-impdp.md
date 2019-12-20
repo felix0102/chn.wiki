@@ -11,3 +11,6 @@ select tablespace_name,file_id,round(bytes/(1024*1024),0) total_space from dba_d
 select tablespace_name,file_name,round(bytes/(1024*1024),0) total_space from dba_data_files;
 
 create tablespace SDATA datafile '+DATA/DB1205_BOM1GJ/98F2BF3D2E590C53E0530300000AA88C/DATAFILE/SDATA.dbf' size 1000G ;
+
+### Reference Link
+- https://oracle-base.com/articles/10g/oracle-data-pump-10g
