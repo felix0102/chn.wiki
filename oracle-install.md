@@ -37,6 +37,7 @@ oracle soft stack 10240
 ### 开始安装
 
 - runInstaller -silent -responseFile /home/oracle/etc/db_install.rsp
+- [db_install.rsp](https://raw.githubusercontent.com/felix0102/chn/master/oracle/db_install.rsp)
 ### root进行相关配置
 As a root user, execute the following script(s):
 1. /u01/app/oracle/oraInventory/orainstRoot.sh
@@ -51,7 +52,6 @@ As a root user, execute the following script(s):
 ### 创建数据库实例
 - dbca -silent -responseFile /home/oracle/dbca.rsp
 
-==
 
 ```
 INFO: Adding ExitStatus VAR_VALIDATION_FAILURE to the exit status set
