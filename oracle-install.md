@@ -9,6 +9,19 @@ export LD_LIBRARY_PATH=$ORACLE_HOME/lib
 PATH=$PATH:$HOME/.local/bin:$HOME/bin:/$ORACLE_HOME/bin
 
 ```
+### 创建用户及用户组
+```
+groupadd oinstall #创建oinstall
+groupadd dba # 创建dba组
+useradd -g oinstall -G dba oracle #创建oracle用
+```
+### 创建目录
+```
+mkdir -p /u01/app/oracle
+chown -R oracle:oinstall /u01/app/oracle
+chmod -R 775 /u01/app/oracle
+```
+
 
 ### 安装Oracle 12.1.0.2 db_install.rsp silent installation
 ```
