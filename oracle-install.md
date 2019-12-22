@@ -22,6 +22,20 @@ chown -R oracle:oinstall /u01/app/oracle
 chmod -R 775 /u01/app/oracle
 ```
 
+### 安装依赖的类库
+- yum install oracle-rdbms-server-12cR1-preinstall
+
+### 配置内核参数/etc/sysctl.conf
+```
+添加
+oracle soft nproc 2047
+oracle hard nproc 16384
+oracle soft nofile 1024
+oracle hard nofile 65536
+oracle soft stack 10240
+```
+
+
 
 ### 安装Oracle 12.1.0.2 db_install.rsp silent installation
 ```
