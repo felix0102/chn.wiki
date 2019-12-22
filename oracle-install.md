@@ -34,7 +34,9 @@ oracle soft nofile 1024
 oracle hard nofile 65536
 oracle soft stack 10240
 ```
+### 开始安装
 
+- runInstaller -silent -responseFile /home/oracle/etc/db_install.rsp
 
 
 ### 安装Oracle 12.1.0.2 db_install.rsp silent installation
