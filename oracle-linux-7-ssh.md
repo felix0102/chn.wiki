@@ -14,7 +14,7 @@
 ### 重启ssh服务即可
 service sshd restart
 
-### Permission denied (publickey,gssapi-keyex,gssapi-with-mic)
+###  ssh -i key host :Permission denied (publickey,gssapi-keyex,gssapi-with-mic)
 - 用户权限的检查，user,.ssh,authorized_keys, 的权限为  700，700，600 。如果大于该权限有可能会出现如上的错误
 
 
