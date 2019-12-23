@@ -20,6 +20,7 @@ SELINUX=disabled
 SELINUXTYPE=targeted
 ```
 
+### 系统重启动后生效
 
 ### Reference Link
 -https://linuxize.com/post/how-to-disable-selinux-on-centos-7/
