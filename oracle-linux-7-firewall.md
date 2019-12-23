@@ -1,15 +1,17 @@
+### 查看防火墙是否启用
+- firewall-cmd --state
 ### centos7启动防火墙
-systemctl start firewalld.service
+- systemctl start firewalld.service
 ### centos7停止防火墙/关闭防火墙
-systemctl stop firewalld.service
+- systemctl stop firewalld.service
 ### centos7重启防火墙
-systemctl restart firewalld.service
+- systemctl restart firewalld.service
  
  
 ### 设置开机启用防火墙
-systemctl enable firewalld.service
+- systemctl enable firewalld.service
 ### 设置开机不启动防火墙
-systemctl disable firewalld.service
+- systemctl disable firewalld.service
 
 ### 新增开放一个端口号
 - firewall-cmd --zone=public --add-port=80/tcp --permanent
