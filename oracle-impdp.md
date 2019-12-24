@@ -56,6 +56,12 @@ select segment_name, bytes/1024||'KB' "占用空间"
 from user_segments 
 where segment_type='TABLE' and tablespace_name='USERS' order by segment_name asc
 ```
+
+### impdp examples
+>CREATE DIRECTORY DUMP_DIR1 AS '/u01/expdpdata';
+>impdp system/HaierHaier__123@10.0.0.23/db12c.haier.com TABLES=S_AUDIT_ITEM DUMPFILE=DUMP_DIR1:S_AUDIT_ITEM.dmp 
+
+
 ### Reference Link
 - [impdp examples](https://docs.oracle.com/database/121/SUTIL/GUID-5404703A-05B6-4E76-B58F-C52AB37BFFAF.htm#SUTIL954)
 - https://oracle-base.com/articles/10g/oracle-data-pump-10g
