@@ -64,6 +64,8 @@ where segment_type='TABLE' and tablespace_name='USERS' order by segment_name asc
 - impdp system/HaierHaier__123@10.0.0.23/siebel12c.haier.com TABLES=SIEBEL.S_AUDIT_ITEM DUMPFILE=DATA_PUMP_DIR:S_AUDIT_ITEM.dmp 
 - impdp siebel/siebel@10.0.0.23/siebel12c.haier.com TABLES=SIEBEL.S_AUDIT_READ DUMPFILE=DATA_PUMP_DIR:S_AUDIT_READ.dmp
 
+### imp examples
+- imp system/HaierHaier__123@140.238.224.190/siebel12c.haier.com fromuser=INFO_USER touser=INFO_USER file= info_user.dmp commit=Y ignore=Y log=imp_info_user.log
 
 ### Reference Link
 - [impdp examples](https://docs.oracle.com/database/121/SUTIL/GUID-5404703A-05B6-4E76-B58F-C52AB37BFFAF.htm#SUTIL954)
