@@ -9,7 +9,26 @@
 - select tablespace_name,file_id,file_name,round(bytes/(1024*1024),0) total_space from dba_data_files;
 - select tablespace_name,file_id,round(bytes/(1024*1024),0) total_space from dba_data_files;
 - select tablespace_name,file_name,round(bytes/(1024*1024),0) total_space from dba_data_files;
-
+- 查询scott用户默认表空间，默认临时表空间
+>select username,default_tablespace,temporary_tablespace from dba_users where username='SCOTT';
+- 查询scott用户下所有表使用的表空间
+>select owner,table_name,tablespace_name from dba_tables where owner='SCOTT';
+- 查询所有表空间剩余空间大小
+```
+SELECT TABLESPACE_NAME,
+       ROUND(SUM(BYTES) / (1024 * 1024), 2) "空闲空间(M)",
+       ROUND(MAX(BYTES) / (1024 * 1024), 2) "最大块(M)"
+FROM SYS.DBA_FREE_SPACE
+GROUP BY TABLESPACE_NAME
+```
+### 增加表空间大小的方式
+```
+--第一种：格式化数据文件初始大小并设置自增长到最大值
+create tablespace d_test1  datafile '/test1_data/datafile01.dbf' size 10m autoextend on next 5m maxsize 100m;
+ 
+--第二种：格式化数据文件初始大小不设置自增长，当然也就没有最大值
+alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
+```
 ### 新建表空间
 - create tablespace SDATA datafile '+DATA/DB1205_BOM1GJ/98F2BF3D2E590C53E0530300000AA88C/DATAFILE/SDATA.dbf' size 1000G ;
 - create BIGFILE  tablespace SDATA datafile 'SDATA.dbf' size 100G REUSE AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
@@ -25,8 +44,18 @@
 - drop user siebel;
 - drop user siebel cascade;
 
+### 查询所有schema
+- select username from sys.dba_users
+- select table_name from sys.dba_tables where owner='schema名'
 
-
+### 通过指定表空间查询所属的表名
+- Select Table_Name, Tablespace_Name From Dba_Tables Where Tablespace_Name = 'USERS';
+### 通过指定表空间查询所属表的占用空间
+```
+select segment_name, bytes/1024||'KB' "占用空间"
+from user_segments 
+where segment_type='TABLE' and tablespace_name='USERS' order by segment_name asc
+```
 ### Reference Link
 - https://oracle-base.com/articles/10g/oracle-data-pump-10g
 - https://docs.oracle.com/database/121/SQLRF/statements_7003.htm
