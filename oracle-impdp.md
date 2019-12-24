@@ -39,6 +39,7 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 - create user siebel identified by siebel default tablespace SDATA temporary tablespace SDATATemp;
 
 - grant connect, resource to siebel;
+- grant dba to siebel;
 
 ### 删除用户
 - drop user siebel;
@@ -58,8 +59,10 @@ where segment_type='TABLE' and tablespace_name='USERS' order by segment_name asc
 ```
 
 ### impdp examples
->CREATE DIRECTORY DUMP_DIR1 AS '/u01/expdpdata';
->impdp system/HaierHaier__123@10.0.0.23/db12c.haier.com TABLES=S_AUDIT_ITEM DUMPFILE=DUMP_DIR1:S_AUDIT_ITEM.dmp 
+- CREATE OR REPLACE directory DATA_PUMP_DIR AS '/u01/expdpdata';
+- CREATE DIRECTORY DATA_PUMP_DIR AS '/u01/expdpdata';
+- impdp system/HaierHaier__123@10.0.0.23/siebel12c.haier.com TABLES=SIEBEL.S_AUDIT_ITEM DUMPFILE=DATA_PUMP_DIR:S_AUDIT_ITEM.dmp 
+- impdp siebel/siebel@10.0.0.23/siebel12c.haier.com TABLES=SIEBEL.S_AUDIT_READ DUMPFILE=DATA_PUMP_DIR:S_AUDIT_READ.dmp
 
 
 ### Reference Link
