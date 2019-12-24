@@ -57,5 +57,6 @@ from user_segments
 where segment_type='TABLE' and tablespace_name='USERS' order by segment_name asc
 ```
 ### Reference Link
+- [impdp examples](https://docs.oracle.com/database/121/SUTIL/GUID-5404703A-05B6-4E76-B58F-C52AB37BFFAF.htm#SUTIL954)
 - https://oracle-base.com/articles/10g/oracle-data-pump-10g
 - https://docs.oracle.com/database/121/SQLRF/statements_7003.htm
