@@ -12,5 +12,11 @@ curl "https://d1vvhvl2y92vvt.cloudfront.net/awscli-exe-macos.zip" -o "awscliv2.z
 unzip awscliv2.zip
 sudo ./aws/install
 ```
+
+
+### aws2 configure
+- us-east-1
+- json
+
 ### Reference Link
 - https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-linux-mac.html
