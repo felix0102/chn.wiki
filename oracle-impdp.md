@@ -12,7 +12,7 @@
 
 ### 新建表空间
 - create tablespace SDATA datafile '+DATA/DB1205_BOM1GJ/98F2BF3D2E590C53E0530300000AA88C/DATAFILE/SDATA.dbf' size 1000G ;
-- create BIGFILE  tablespace SDATA datafile 'SDATA.dbf' size 1000G   REUSE AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
+- create BIGFILE  tablespace SDATA datafile 'SDATA.dbf' size 100G REUSE AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
 
 ### Reference Link
 - https://oracle-base.com/articles/10g/oracle-data-pump-10g
