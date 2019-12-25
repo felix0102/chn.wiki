@@ -34,9 +34,11 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 - create BIGFILE  tablespace SDATA datafile 'SDATA.dbf' size 100G REUSE AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
 
 - create temporary tablespace SDATATemp tempfile 'SDATAtemp01.dbf'  size 10G autoextend on next 2G maxsize 20G extent management local  ;
-- create tablespace SINDEX datafile 'SINDEX.dbf' size 10G autoextend ON NEXT 1G MAXSIZE 500G;
+- create BIGFILE tablespace SINDEX datafile 'SINDEX.dbf' size 100G autoextend ON NEXT 5G MAXSIZE 1500G;
 - create BIGFILE  tablespace INFO_USER datafile 'INFO_USER.dbf' size 100G AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
 
+### 删除表空间
+- DROP TABLESPACE SINDEX INCLUDING CONTENTS AND DATAFILES;
 ### 新建用户
 - create user siebel identified by siebel default tablespace SDATA temporary tablespace SDATATemp;
 - grant connect, resource to siebel;
