@@ -35,6 +35,7 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 
 - create temporary tablespace SDATATemp tempfile 'SDATAtemp01.dbf'  size 10G autoextend on next 2G maxsize 20G extent management local  ;
 - create tablespace SINDEX datafile 'SINDEX.dbf' size 10G autoextend ON NEXT 1G MAXSIZE 500G;
+- create BIGFILE  tablespace INFO_USER datafile 'INFO_USER.dbf' size 100G AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
 
 ### 新建用户
 - create user siebel identified by siebel default tablespace SDATA temporary tablespace SDATATemp;
@@ -51,6 +52,7 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 ### 新建一个role
 - create role SSE_ROLE;
 - create role SREAD_ROLE;
+- create role DONGTX;
 - grant connect, resource to SSE_ROLE;
 ### 删除一个role
 - drop role SSE_ROLE;
@@ -59,6 +61,10 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 - select username from sys.dba_users
 - select table_name from sys.dba_tables where owner='schema名'
 
+### 查询用户的默认表空间
+- select username,DEFAULT_TABLESPACE from dba_users where username='INFO_USER';
+### 修改用户默认的表空间
+- alter user INFO_USER default tablespace INFO_USER;
 ### 通过指定表空间查询所属的表名
 - Select Table_Name, Tablespace_Name From Dba_Tables Where Tablespace_Name = 'USERS';
 ### 通过指定表空间查询所属表的占用空间
