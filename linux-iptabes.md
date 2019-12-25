@@ -5,3 +5,6 @@
 
 ### 查看重定向的端口
 > iptables -t nat -L -n -v
+
+### 保存修改
+> iptables-save
