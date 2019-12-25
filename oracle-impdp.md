@@ -34,16 +34,26 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 - create BIGFILE  tablespace SDATA datafile 'SDATA.dbf' size 100G REUSE AUTOEXTEND ON NEXT 5G MAXSIZE 1500G;
 
 - create temporary tablespace SDATATemp tempfile 'SDATAtemp01.dbf'  size 10G autoextend on next 2G maxsize 20G extent management local  ;
+- create tablespace SINDEX datafile 'SINDEX.dbf' size 10G autoextend ON NEXT 1G MAXSIZE 500G;
 
 ### 新建用户
 - create user siebel identified by siebel default tablespace SDATA temporary tablespace SDATATemp;
-
 - grant connect, resource to siebel;
 - grant dba to siebel;
+
+- create user INFO_USER identified by INFO_USER default tablespace SDATA temporary tablespace SDATATemp;
+- grant connect, resource to INFO_USER;
+- grant dba to INFO_USER;
 
 ### 删除用户
 - drop user siebel;
 - drop user siebel cascade;
+### 新建一个role
+- create role SSE_ROLE;
+- create role SREAD_ROLE;
+- grant connect, resource to SSE_ROLE;
+### 删除一个role
+- drop role SSE_ROLE;
 
 ### 查询所有schema
 - select username from sys.dba_users
@@ -64,7 +74,22 @@ where segment_type='TABLE' and tablespace_name='USERS' order by segment_name asc
 - impdp siebel/siebel TABLES=SIEBEL.S_AUDIT_READ DUMPFILE=DATA_PUMP_DIR:S_AUDIT_READ.dmp
 
 ### imp examples
-- imp system/HaierHaier__123@140.238.224.190/siebel18c.haier.com fromuser=INFO_USER touser=INFO_USER file= info_user.dmp commit=Y ignore=Y log=imp_info_user.log
+- imp system/HaierHaier__123@140.238.224.190/siebel18c.haier.com fromuser=INFO_USER touser=INFO_USER file= info_user.dmp log=imp_info_user.log
+
+- imp siebel/siebel@10.0.0.23/siebel18c.subnet.vcn.oraclevcn.com recordlength=65535 buffer=104857600 file=db1100.dmp fromuser=siebel touser=siebel log=imp-1100.log
+
+### 批量删除表 drop Table
+```
+declare
+
+begin
+  for vcur in (select t.TABLE_NAME
+                 from user_tables t
+                where t.TABLE_NAME like '%') loop
+    execute immediate 'drop table '||vcur.table_name;
+  end loop;
+end;
+```
 
 ### Reference Link
 - [impdp examples](https://docs.oracle.com/database/121/SUTIL/GUID-5404703A-05B6-4E76-B58F-C52AB37BFFAF.htm#SUTIL954)
