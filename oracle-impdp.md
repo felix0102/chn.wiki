@@ -47,6 +47,7 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 - create user INFO_USER identified by INFO_USER default tablespace INFO_USER temporary tablespace SDATATemp;
 - grant connect, resource to INFO_USER;
 - grant dba to INFO_USER;
+- grant execute on sys.dbms_stats to INFO_USER;
 
 ### 删除用户
 - drop user siebel;
@@ -101,7 +102,7 @@ end;
 
 ### ERROR IMP-00003: ORACLE error 942 encountered
 - 检查一下EXP IMP的版本是否一致兼容。包括，源数据库版本，目标数据库版本，导出导入工具版本
-
+- 正常情况下dbms_stats的权限是通过角色赋予用户的, 在procedure中使用的对象必须显示赋权.
 
 
 ### Reference Link
