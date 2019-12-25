@@ -41,7 +41,7 @@ alter tablespace d_test1 add datafile '/test1_data/datafile02.dbf' size 10m;
 - grant connect, resource to siebel;
 - grant dba to siebel;
 
-- create user INFO_USER identified by INFO_USER default tablespace SDATA temporary tablespace SDATATemp;
+- create user INFO_USER identified by INFO_USER default tablespace INFO_USER temporary tablespace SDATATemp;
 - grant connect, resource to INFO_USER;
 - grant dba to INFO_USER;
 
