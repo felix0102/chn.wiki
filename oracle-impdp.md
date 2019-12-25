@@ -92,7 +92,7 @@ begin
   for vcur in (select t.TABLE_NAME
                  from user_tables t
                 where t.TABLE_NAME like '%') loop
-    execute immediate 'drop table '||vcur.table_name;
+    execute immediate 'drop table '||vcur.TABLE_NAME;
   end loop;
 end;
 ```
