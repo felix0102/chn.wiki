@@ -97,6 +97,11 @@ begin
 end;
 ```
 
+### ERROR IMP-00003: ORACLE error 942 encountered
+- 检查一下EXP IMP的版本是否一致兼容。包括，源数据库版本，目标数据库版本，导出导入工具版本
+
+
+
 ### Reference Link
 - [impdp examples](https://docs.oracle.com/database/121/SUTIL/GUID-5404703A-05B6-4E76-B58F-C52AB37BFFAF.htm#SUTIL954)
 - https://oracle-base.com/articles/10g/oracle-data-pump-10g
