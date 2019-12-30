@@ -4,11 +4,10 @@
 - parted fixed partition
 - fdisk /dev/sda
 - reboot
-- cp -R /home/opc /tmp
 - mkfs -t ext4 /dev/sda4
 - mount /dev/sda4 /u01
 - mkdir /u01/home
-- cp -R /tmp/opc /u01/home
+- cp -R /home/opc /u01/home
 - chown -R opc:opc /u01/home/opc
 - usermod -d /u01/home/opc opc
 - fstab  /dev/sda4 /u01 ext4 defaults 0 0
