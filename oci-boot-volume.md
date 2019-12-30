@@ -1,6 +1,7 @@
 ###  查看磁盘信息
 - lsblk
 ### 进行分区
+- parted fixed partition
 - fdisk /dev/sda
 - reboot
 - cp -R /home/opc /tmp
@@ -10,5 +11,6 @@
 - chown -R opc:opc /home/opc
 - fstab  /dev/sda4 /home defaults 0 0
 ### Reference Link
+- [parted boot volume](https://docs.cloud.oracle.com/iaas/Content/Block/Tasks/extendingbootpartition.htm?Highlight=parted)
 - [linux fstab](https://qiita.com/chinaperfirect/items/a525e4db0fae036b94f5)
 - [ext4&xfs](https://blog.csdn.net/zhouchang3/article/details/52996100)
