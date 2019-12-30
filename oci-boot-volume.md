@@ -10,4 +10,5 @@
 - chown -R opc:opc /home/opc
 - fstab  /dev/sda4 /home defaults 0 0
 ### Reference Link
-- https://qiita.com/chinaperfirect/items/a525e4db0fae036b94f5
+- [linux fstab](https://qiita.com/chinaperfirect/items/a525e4db0fae036b94f5)
+- [ext4&xfs](https://blog.csdn.net/zhouchang3/article/details/52996100)
