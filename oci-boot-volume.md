@@ -9,8 +9,9 @@
 - mount /dev/sda4 /home
 - cp -R /tmp/opc /home
 - chown -R opc:opc /home/opc
-- fstab  /dev/sda4 /home defaults 0 0
+- fstab  /dev/sda4 /home ext4 defaults 0 0
 ### Reference Link
 - [parted boot volume](https://docs.cloud.oracle.com/iaas/Content/Block/Tasks/extendingbootpartition.htm?Highlight=parted)
 - [linux fstab](https://qiita.com/chinaperfirect/items/a525e4db0fae036b94f5)
 - [ext4&xfs](https://blog.csdn.net/zhouchang3/article/details/52996100)
+- [fdisk parted](https://www.cnblogs.com/MYSQLZOUQI/p/4818174.html)
