@@ -10,6 +10,7 @@
 - mkdir /u01/home
 - cp -R /tmp/opc /u01/home
 - chown -R opc:opc /u01/home/opc
+- usermod -d /u01/home/opc opc
 - fstab  /dev/sda4 /u01 ext4 defaults 0 0
 ### Reference Link
 - [parted boot volume](https://docs.cloud.oracle.com/iaas/Content/Block/Tasks/extendingbootpartition.htm?Highlight=parted)
