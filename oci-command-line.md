@@ -61,6 +61,12 @@ oci network public-ip update --public-ip-id ocid1.publicip.oc1.ap-seoul-1.aaaaaa
 oci compute instance terminate --instance-id ocid1.instance.oc1.ap-seoul-1.abuwgljrvp5efjfo7gy7g6tgz36g6wdytjdp77t7tc3t7yxvc5nehok4tg2a --preserve-boot-volume true  --force
 ```
 
+### oci object storage list
+-  oci os object list --bucket-name bucket-felix
+-  oci os object put --bucket-name bucket-felix --file MyWin10.vmdk --parallel-upload-count 10 &
+
+
+
 ### attach block volume
 https://docs.cloud.oracle.com/iaas/Content/Block/References/consistentdevicepaths.htm#images
 
