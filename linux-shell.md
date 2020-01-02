@@ -15,7 +15,8 @@
 - oracle    ALL=(ALL:ALL) ALL
 - usermod -a -G wheel felix    //注意改成你自己的用户名
 
-
+### scp example
+- scp -r root@192.168.62.10:/root/ .
 ###  批量杀死进程
 - ps -ef | grep oracle | grep -v grep | awk '{print "kill -9 "$2}' | sh
 
