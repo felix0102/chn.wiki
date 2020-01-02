@@ -11,7 +11,9 @@
 - cat /proc/cpuinfo| grep "processor"| wc -l
 
 ### 添加用户到sudo
-- usermod -a -G sudo felix    //注意改成你自己的用户名
+- set a special rule for this user in the /etc/sudoers file using the following (note that there is no %, which is used to denote a group):
+- oracle    ALL=(ALL:ALL) ALL
+- usermod -a -G wheel felix    //注意改成你自己的用户名
 
 
 ###  批量杀死进程
