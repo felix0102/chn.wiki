@@ -1,3 +1,7 @@
+### yum 查看已经安装的软件
+
+- yum list installed
+
 
 
 ### 新建 /etc/yum.repos.d/google-chrome.repo,写入如下内容:
