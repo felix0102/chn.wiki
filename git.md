@@ -4,3 +4,8 @@
 - git checkout <name_of_branch>
 ### list all branch
 - git branch -a
+
+### git commit 
+- git add newfile
+- git commit -m "comment"
+- git push
