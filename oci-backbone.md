@@ -51,9 +51,9 @@ AWS，Ali默认是走公网进行传输
 
 ### price
 
-- OCI backbone 
+#### OCI backbone 
  10T Free | $0.0085/G  
-- AWS VPC Region不同收费不一样。 https://aws.amazon.com/cn/vpc/pricing/
+#### AWS VPC Region不同收费不一样。 https://aws.amazon.com/cn/vpc/pricing/
 ```
 美国东部 弗吉尼亚 NAT 网关每处理 1GB 数据，您就需要支付 0.045 USD，并且在 NAT 网关已配置且可用后，您每小时需支付 0.045 USD。
 亚太香港 0.065 
@@ -61,5 +61,13 @@ AWS，Ali默认是走公网进行传输
 亚太首尔 0.059
 国内的Region 没有该服务
 ```
+
+#### Aliyun
+- 计费方式：支持包年包月和按量计费两种计费方式。详细信息，请参见包年包月和按量计费。https://help.aliyun.com/document_detail/48126.html?spm=5176.8160608.691358.doc33.4746695d0n0cDU
+- 按量计费：Middle规格单价 23元/天 690/月 
+https://help.aliyun.com/document_detail/88658.html?spm=a2c4g.11186623.2.10.1ba8f8c6eyxYVY#concept-e5m-qkb-n2b
+- 包年包月：Middle规格单价（元/月）586.5元/月 
+https://help.aliyun.com/document_detail/88657.html?spm=a2c4g.11186623.2.9.1ba8f8c6OjEbcN#concept-isv-4kb-n2b
+
 
 
