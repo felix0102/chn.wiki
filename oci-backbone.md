@@ -47,3 +47,19 @@ OCI的backbone和AWS，Ali的云骨干网之间的区别是：
 OCI默认是走自己云骨干网（backbone）
 AWS，Ali默认是走公网进行传输
 如果是private ip，经过配置后（比如网关，路由），OCI，AWS，Ali都走自己的云骨干网。
+
+
+### price
+
+- OCI backbone 
+ 10T Free | $0.0085/G  
+- AWS VPC Region不同收费不一样。 https://aws.amazon.com/cn/vpc/pricing/
+```
+美国东部 弗吉尼亚 NAT 网关每处理 1GB 数据，您就需要支付 0.045 USD，并且在 NAT 网关已配置且可用后，您每小时需支付 0.045 USD。
+亚太香港 0.065 
+亚太孟买 0.056
+亚太首尔 0.059
+国内的Region 没有该服务
+```
+
+
