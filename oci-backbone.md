@@ -36,4 +36,14 @@ Can I configure a redundant transport for inter-region connectivity?
 Yes, you can attach an Internet Gateway to your VCN and specify a public route, via the Internet Gateway, to public endpoints located in a remote OCI region. In the unlikely event of a failure in the OCI backbone, your traffic may fail over to the Oracle Internet Service Provider (ISP) network.
 
 Can I ensure no public inter-region traffic is routed over the internet?
-Yes. You can ensure Oracle does not route your public inter-region traffic over the Internet by not attaching an Internet Gateway to your VCN.
+Yes. You can ensure Oracle does not route your public inter-region traffic over the Internet by not attaching an Internet Gateway to your VCN
+
+
+### network traffic
+
+OCI，AWS,Ali云厂商在自己的数据中心之间都有自己的云骨干网相连。
+OCI的backbone和AWS，Ali的云骨干网之间的区别是：
+如果是public ip直接通信：
+OCI默认是走自己云骨干网（backbone）
+AWS，Ali默认是走公网进行传输
+如果是private ip，经过配置后（比如网关，路由），OCI，AWS，Ali都走自己的云骨干网。
