@@ -70,4 +70,15 @@ https://help.aliyun.com/document_detail/88658.html?spm=a2c4g.11186623.2.10.1ba8f
 https://help.aliyun.com/document_detail/88657.html?spm=a2c4g.11186623.2.9.1ba8f8c6OjEbcN#concept-isv-4kb-n2b
 
 
+### Azure Virtual network 
+
+- Global VNET Peering
+
+ZONE 1	| ZONE 2 | ZONE 3 | US GOV
+------------|-------------|------------|-------------
+Inbound data transfer	|$0.035 per GB	|$0.09 per GB|	$0.16 per GB|	$0.044 per GB
+Outbound data transfer	|$0.035 per GB	|$0.09 per GB	|$0.16 per GB	|$0.044 per GB
+
+*Global VNET Peering pricing is based on a zonal structure. For instance, if data is being transferred from a VNET in zone 1 to a VNET in zone 2, customers will incur outbound data transfer rates for zone 1 and inbound data transfer rates for zone 2.
+
 
