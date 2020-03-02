@@ -1,4 +1,8 @@
 ### mac crontab 
+
+- 查看crontab -l
+- 修改crontab -e
+
 ```
 使用crontab定时任务只需两步
 1、查看 crontab 是否启动（非必要，可跳过）
