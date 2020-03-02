@@ -1,3 +1,8 @@
+### crontab 每2小时执行一次
+
+```
+10 */2 * * * /usr/local/bin/node /Users/felix/OProject/20200220-kyle/puppeteer/index.js>/Users/felix/$(date +%Y%m%d-%H%M%S).log
+```
 ### mac crontab 
 
 - 查看crontab -l
