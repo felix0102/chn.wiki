@@ -1,6 +1,14 @@
 ### 查看SCN
 - select dbms_flashback.get_system_change_number from dual;
+可以理解，这里返回的SCN，也是目前redo log file最新的SCN纪录。因为commit后的交易才会有SCN，而一旦commit就会立刻写入redo log file中。
+```
+GET_SYSTEM_CHANGE_NUMBER
+------------------------
+                15351432
+```
 - select checkpoint_change# from v$database
+
+
 - select GROUP#, STATUS, FIRST_CHANGE# from v$log;
 
 ### SCN  概念说明
