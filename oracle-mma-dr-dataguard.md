@@ -1,3 +1,3 @@
 ### Dataguard
 ### oracle RAC
-### oracle CSN
+### oracle SCN 
