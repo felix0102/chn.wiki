@@ -1,5 +1,6 @@
 
 ### 安装Oracle instant client
+- https://oracle-base.com/articles/misc/oracle-instant-client-installation#yum
 ```
 yum install oracle-instantclient18.3-sqlplus
 
