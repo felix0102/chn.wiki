@@ -8,6 +8,9 @@ cd /etc/yum.repos.d
 rm -f public-yum-ol7.repo
 wget https://yum.oracle.com/public-yum-ol7.repo
 
+# disable gpgcheck
+%s/gpgcheck =1/gpgcheck =0/g
+
 # Enable the instant client repository.
 yum install -y yum-utils
 yum-config-manager --enable ol7_oracle_instantclient
