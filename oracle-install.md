@@ -1,7 +1,22 @@
 
 ### 安装Oracle instant client
 - https://oracle-base.com/articles/misc/oracle-instant-client-installation#yum
+- https://www.oracle.com/database/technologies/instant-client/downloads.html
 ```
+# (Optional) Get the latest repository info.
+cd /etc/yum.repos.d
+rm -f public-yum-ol7.repo
+wget https://yum.oracle.com/public-yum-ol7.repo
+
+# Enable the instant client repository.
+yum install -y yum-utils
+yum-config-manager --enable ol7_oracle_instantclient
+
+# (Optional) Check what packages are available.
+yum list oracle-instantclient*
+
+# Install basic and sqlplus.
+yum install -y oracle-instantclient18.3-basic oracle-instantclient18.3-sqlplus
 yum install oracle-instantclient18.3-sqlplus
 
 配置环境变量：
