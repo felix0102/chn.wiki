@@ -24,8 +24,14 @@ export ORACLE_HOME=/usr/lib/oracle/18.3/client64
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib
 PATH=$PATH:$HOME/.local/bin:$HOME/bin:/$ORACLE_HOME/bin
 
+instant client tools provides exp / imp utilities since v12.2.0.1.0. Unrestricted download is available:
+
+https://www.oracle.com/technetwork/database/database-technologies/instant-client/downloads/index.html
+
+https://serverfault.com/questions/334493/how-to-install-oracles-exp-imp-binaries
+
 ```
-### 创建用户及用户组
+### Oracle Datadase Server 安装 创建用户及用户组
 ```
 groupadd oinstall #创建oinstall
 groupadd dba # 创建dba组
