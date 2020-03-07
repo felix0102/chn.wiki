@@ -1,7 +1,7 @@
 
 ### 安装Oracle instant client
 - https://oracle-base.com/articles/misc/oracle-instant-client-installation#yum
-- https://www.oracle.com/database/technologies/instant-client/downloads.html
+- https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html
 ```
 # (Optional) Get the latest repository info.
 cd /etc/yum.repos.d
