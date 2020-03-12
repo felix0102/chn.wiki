@@ -70,3 +70,6 @@ Uploading a.tar to /home/opc/a.tar
 a.tar                                         100%  267MB   5.6MB/s   00:47
 sftp>
 ```
+
+### Reference Link
+- https://docs.cloud.oracle.com/en-us/iaas/Content/Network/Tasks/remoteVCNpeering.htm
