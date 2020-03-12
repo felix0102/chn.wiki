@@ -51,3 +51,22 @@ PING 10.3.1.2 (10.3.1.2) 56(84) bytes of data.
 64 bytes from 10.3.1.2: icmp_seq=4 ttl=62 time=336 ms
 64 bytes from 10.3.1.2: icmp_seq=5 ttl=62 time=336 ms
 ```
+
+### sftp private ip 10.3.12
+```
+Connected to 10.3.1.2.
+sftp> put a.tar
+Uploading a.tar to /home/opc/a.tar
+a.tar                                         100%  267MB   5.6MB/s   00:47
+sftp>
+```
+
+
+### sftp public ip 158.101.225.98
+```
+Connected to 158.101.225.98.
+sftp> put a.tar
+Uploading a.tar to /home/opc/a.tar
+a.tar                                         100%  267MB   5.6MB/s   00:47
+sftp>
+```
