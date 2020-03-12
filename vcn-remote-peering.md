@@ -1,6 +1,6 @@
 ## Osaka <--> Jaddah
 - Osaka vm 10.1.1.2  VCN-A 
-- Jaddah vm 10.3.1.2 VCN-B 
+- Jaddah vm 10.3.1.2 VCN-C 
 
 ### build connection step 
 
