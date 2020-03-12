@@ -34,3 +34,20 @@ traceroute to 158.101.225.98 (158.101.225.98), 30 hops max, 60 byte packets
  4  * * *
  5  * * *
 ```
+
+### ping public ip 158.101.225.98
+```
+PING 158.101.225.98 (158.101.225.98) 56(84) bytes of data.
+64 bytes from 158.101.225.98: icmp_seq=1 ttl=62 time=336 ms
+64 bytes from 158.101.225.98: icmp_seq=2 ttl=62 time=336 ms
+64 bytes from 158.101.225.98: icmp_seq=3 ttl=62 time=336 ms
+```
+### ping private ip 10.3.1.2
+```
+PING 10.3.1.2 (10.3.1.2) 56(84) bytes of data.
+64 bytes from 10.3.1.2: icmp_seq=1 ttl=62 time=336 ms
+64 bytes from 10.3.1.2: icmp_seq=2 ttl=62 time=336 ms
+64 bytes from 10.3.1.2: icmp_seq=3 ttl=62 time=336 ms
+64 bytes from 10.3.1.2: icmp_seq=4 ttl=62 time=336 ms
+64 bytes from 10.3.1.2: icmp_seq=5 ttl=62 time=336 ms
+```
